@@ -1,7 +1,7 @@
 {
   "id": "usenetatlas",
   "title": "Usenet Atlas",
-  "description": "Search historic Usenet directories, track a newsgroup across dated Big Eight lists and compare what appeared or disappeared between two snapshots.",
+  "description": "Compare dated Usenet directories and explore the votes behind proposed newsgroups. Try changing the tally and trace a name through the Big Eight lists.",
   "category": "media",
   "tags": [
     "Usenet",
@@ -10,7 +10,9 @@
     "computer history",
     "forums",
     "Quake",
-    "checkgroups"
+    "checkgroups",
+    "newsgroup votes",
+    "EverQuest"
   ],
   "icon": "messages-square",
   "url": "/usenetatlas/",
@@ -19,6 +21,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Dated Big Eight directories archived by ISC show group listings. They contain no activity counts."
+    "detail": "ISC archives of selected 1991–2004 proposal results and 2002–2026 Big Eight directories. Listings give no activity counts."
   }
 }

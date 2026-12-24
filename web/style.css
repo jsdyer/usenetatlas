@@ -36,3 +36,22 @@ strong{font-weight:750}#metrics strong{display:block;color:var(--ink);font:700 c
 @media(max-width:740px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:first-child{grid-column:1/-1}#metrics{grid-template-columns:repeat(2,1fr)}#metrics div{font-size:12px;padding:8px}select{padding:5px;font-size:14px}.legend,#list button{font-size:12px;padding:8px 5px}.tiny{font-size:11px}.cursor{display:grid;gap:3px}.row{gap:7px}header,footer{font-size:12px}main{padding-top:22px}.controls{gap:6px}#graph{height:114px}}
 @media print{body,#scope,section,#metrics div{background:white;color:black}main p,main a,main span,main button,#metrics div,#metrics strong{color:black}button:not(#list button),.cursor,#picks{display:none}#graph{print-color-adjust:exact}section{break-inside:avoid}}
 @media(max-width:400px){#label{font:700 16px/1.4 var(--mono)}.over{font-size:12px}}
+#jump{display:inline-block;margin-top:12px}
+#votePicks{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+#ballots button{font-size:14px;padding:8px 11px}
+.ballotGrid{display:grid;grid-template-columns:37% minmax(0,1fr);gap:20px;margin:19px 0}
+.ballotGrid>div{min-width:0}
+#ballots label+label{margin-top:10px}
+#ballotList{display:grid;max-height:415px;overflow:auto;position:relative;gap:6px}
+#ballotList button{display:grid;gap:5px;text-align:left;overflow-wrap:anywhere}
+#ballotList button:focus-visible{outline-offset:-3px}
+#ballotList span,#matches,#observation{color:var(--dim);font-size:14px}
+#vote{background:#071a23;padding:18px;border:1px solid var(--line);border-radius:10px}
+#motion{font:700 clamp(18px,2vw,24px)/1.25 var(--mono);overflow-wrap:anywhere;margin:10px 0}
+#vote p{margin:9px 0}#vote .row{margin-top:10px}
+#whatif{border-block:1px solid var(--line);margin:16px 0;padding:12px 0 16px;font:14px/1.5 var(--mono)}
+#whatif input{height:30px;padding:0;accent-color:var(--mint)}
+.voteTrack{height:16px;background:var(--gold);margin:9px 0;position:relative}
+.voteTrack:after{content:'';position:absolute;left:66.66667%;inset-block:-3px;width:3px;background:#071a23;box-shadow:0 0 0 1px white}
+#votesBar{height:100%;background:var(--mint)}#trial{color:var(--mint);font-size:20px}
+@media(max-width:740px){.ballotGrid{grid-template-columns:100%}#ballotList{max-height:185px}#vote{padding:12px}#votePicks{gap:5px}}

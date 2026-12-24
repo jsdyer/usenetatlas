@@ -1,10 +1,11 @@
+import {ballots} from './ballots.mjs'
 import {search,counts,status,present,month,iso,runs} from './model.mjs'
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-CA')
 const element=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;return n}
 const get=async name=>{const r=await fetch('./data/'+name+'.json');if(!r.ok)throw Error(name);return r.json()}
 const link=(label,url)=>{const a=element('a',label);a.href=url;return a}
 const pretty=d=>new Date(iso(d)+'T00:00Z').toLocaleDateString('en-CA',{month:'short',year:'numeric',day:'numeric',timeZone:'UTC'})
-function setup({rows,source,dates},cfg){
+function setup({rows,source,dates},cfg,record){
  const since=month(dates[0]),span=month(dates.at(-1))-since+1
  const src=i=>source+dates[i],dateLink=i=>link(pretty(dates[i])+' ↗',src(i))
  const at=$('at'),g=$('graph'),q=$('q'),params=()=>new URLSearchParams(location.hash.slice(1))
@@ -68,6 +69,9 @@ function setup({rows,source,dates},cfg){
   if(!filtered.length)$('list').append(element('p','No matches. Try a shorter name or select Any snapshot.'))
   show(filtered.find(r=>r[0]===focus)||filtered[0])
  }
+ const votes=ballots(record,rows,name=>{
+  q.value=name;reset();$('scope').scrollIntoView({block:'start'})
+ })
  function render(){
   a=$('start').selectedIndex;b=$('end').selectedIndex
   for(const [id,val] of [['start',b],['end',a]])Array.from($(id).options).forEach((o,i)=>o.disabled=id==='start'?i>=val:i<=val)
@@ -81,14 +85,15 @@ function setup({rows,source,dates},cfg){
   for(const [label,n] of [[pretty(dates[a]),series[a]],[pretty(dates[b]),series[b]],['First only',found.filter(r=>status(r[1],a,b)==='onlyA').length],['Second only',found.filter(r=>status(r[1],a,b)==='onlyB').length]]){
    const el=element('div',label);el.append(element('strong',fmt(n)));$('metrics').append(el)
   }
-  inspect(b);table()
+  inspect(b);table();votes.dates(a,b)
  }
  function reset(){focus='';$('filter').value='all';render()}
  function init(){
+  if(location.hash==='#ballots'){$('ballots').scrollIntoView();if(series)return}
   const u=params(),l=dates.indexOf(u.get('from')),r=dates.indexOf(u.get('to'))
   $('start').value=l>=0&&l<r?dates[l]:cfg.start
   $('end').value=l>=0&&l<r?dates[r]:cfg.end
-  q.value=u.get('group')||Object.values(cfg.examples)[0];reset()
+  q.value=u.get('group')||Object.values(cfg.examples)[0];reset();votes.select(u.get('vote'))
  }
  $('start').onchange=$('end').onchange=render;q.oninput=reset
  $('filter').onchange=()=>{limit=cfg.limit;table()}
@@ -100,4 +105,4 @@ function setup({rows,source,dates},cfg){
  }
  window.addEventListener('hashchange',init);init()
 }
-Promise.all([get('groups'),get('settings')]).then(v=>setup(...v)).catch(e=>{$('error').textContent='Unable to open the directories. Reload to try again.';console.error(e)})
+Promise.all([get('groups'),get('settings'),get('ballots')]).then(v=>setup(...v)).catch(e=>{$('error').textContent='Unable to open the directories. Reload to try again.';console.error(e)})

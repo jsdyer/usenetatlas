@@ -20,6 +20,7 @@
 {{COMMITMENTS}}
 <div class="controls"><label>Group name<input type="search" id="q" autocomplete="off" spellcheck="false" placeholder="Search any part of a name"></label><label>First list<select id="start"></select></label><label>Second list<select id="end"></select></label></div>
 <div id="picks"></div>
+<a href="#ballots" id="jump">Explore the original votes ↓</a>
 <section id="scope">
 <div class="row"><h2 id="label">Reading directories…</h2><span id="size"></span></div>
 <div id="metrics" aria-live="polite"></div>
@@ -34,10 +35,36 @@
 <div id="list"></div>
 <div class="row"><button id="more">Show more</button><button id="csv">Export matches · CSV</button></div>
 <section id="detail"><div class="over">Group record</div><h2 id="group"></h2><div id="history"></div><a id="link">Link to this group</a></section>
+<section id="ballots">
+<div class="over" id="ballotCoverage"></div>
+<h2>How many votes made a newsgroup?</h2>
+<p>Before these directory snapshots, readers could vote on group proposals. A proposal needed at least two thirds yes and at least 100 more yes votes than no votes. Try changing the tally.</p>
+<div id="votePicks"></div>
+<div class="ballotGrid">
+<div><label>Search the votes<input type="search" id="ballotQuery" autocomplete="off" spellcheck="false"></label>
+<label>Order<select id="ballotOrder"><option value="date">Oldest first</option><option value="size">Most yes and no votes</option><option value="close">Failed by fewest extra yes votes</option></select></label>
+<p id="matches" role="status"></p>
+<div id="ballotList"></div></div>
+<article id="vote">
+<div id="verdict" class="over"></div><h3 id="motion"></h3>
+<strong id="real"></strong><p id="why"></p><div id="again"></div>
+<div id="whatif">
+<label>Change the yes count<input id="extra" type="range" step="1"></label>
+<div class="voteTrack" aria-hidden="true"><div id="votesBar"></div></div>
+<div aria-live="polite"><strong id="trial"></strong><div id="barText"></div>
+<div class="row"><span id="rule1"></span><span id="rule2"></span></div></div>
+<div class="row"><button id="minimum">Just enough to pass</button><button id="actual">Reset votes</button></div>
+</div>
+<p id="observation"></p><button id="observe">Trace this name in the lists ↑</button>
+<div class="row"><a id="official">Archived results ↗</a><a id="voteLink">Link to this vote</a></div>
+</article>
+</div>
+<p class="tiny">Selected results from the <a href="https://ftp.isc.org/pub/usenet/news.announce.newgroups/">ISC archive</a>. Dates refer to result notices. Totals exclude abstentions and invalid ballots. Proposals include reorganizations. A successful vote alone cannot establish when a group appeared. The simulation keeps the no count fixed.</p>
+</section>
 <section class="note"><h2>What the lists tell us</h2>
 <p id="coverage"></p><p>A group can appear on both dates and disappear between them. “First only” and “Second only” refer to the selected snapshots. The bars use the name search across all dates. The list filter and CSV narrow the comparison below it.</p>
 <p>Open either column date or the snapshot readout for the original file. A listing says nothing about how many people posted, whether a server carried the group, or the exact day it opened or closed. The Big Eight exclude other hierarchies such as alt.* and local groups.</p>
 <p>Source · <a href="https://ftp.isc.org/pub/usenet/news.announce.newgroups/Group_Lists/">ISC archive of news.announce.newgroups</a> · <a href="https://www.big-8.org/wiki/How_to_Use_Checkgroups_and_Control_Messages">How checkgroups work</a>. Searches stay in this browser. Group links contain only the selected public name and dates.</p></section>
-<div class="other-tools"><strong>Keep exploring</strong><a href="https://coolcode.ca/internetgraveyard/#service=yahoo-groups-archive&trail=communities">Follow Yahoo Groups ↗</a><a href="https://coolcode.ca/mailhistory/">Try vintage webmail ↗</a></div>
+<div class="other-tools"><strong>Keep exploring</strong><a href="https://coolcode.ca/internetgraveyard/#service=yahoo-groups-archive&trail=communities">Follow Yahoo Groups ↗</a><a href="https://coolcode.ca/sharewareshelf/#item=tucows_286139_Quake_III_Arena&amp;speed=56">Time a Quake III demo ↗</a><a href="https://coolcode.ca/mailhistory/">Try vintage webmail ↗</a></div>
 <p id="error" role="alert"></p><!-- common-use-links -->
 </main><footer><a href="{{SOURCE_URL}}">Code and data ↗</a>{{ISSUE_LINK}}</footer></body></html>

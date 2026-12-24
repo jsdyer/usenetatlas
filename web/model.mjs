@@ -27,3 +27,9 @@ export function runs(edges,dates){
  }
  return result
 }
+
+// Integer comparison avoids rounding just below the two-thirds threshold.
+export function tally(yes,no){
+ const needed=Math.max(2*no,no+100)
+ return {won:yes>=needed,extra:Math.max(0,needed-yes),margin:yes-no,share:100*yes/(yes+no)}
+}
