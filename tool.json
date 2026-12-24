@@ -1,16 +1,24 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "usenetatlas",
+  "title": "Usenet Atlas",
+  "description": "Search historic Usenet directories, track a newsgroup across dated Big Eight lists and compare what appeared or disappeared between two snapshots.",
+  "category": "media",
+  "tags": [
+    "Usenet",
+    "Big Eight",
+    "newsgroups",
+    "computer history",
+    "forums",
+    "Quake",
+    "checkgroups"
+  ],
+  "icon": "messages-square",
+  "url": "/usenetatlas/",
+  "source": "https://github.com/jsdyer/usenetatlas",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "Dated Big Eight directories archived by ISC show group listings. They contain no activity counts."
   }
 }

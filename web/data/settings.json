@@ -1,0 +1,6 @@
+{
+  "examples": {"Quake":"rec.games.computer.quake.", "Doom":"rec.games.computer.doom", "Linux":"comp.os.linux", "Canada":"canada", "Space":"sci.space", "All groups":""},
+  "start":"20041215",
+  "end":"20261215",
+  "limit":40
+}

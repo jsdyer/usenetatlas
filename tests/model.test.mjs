@@ -1,21 +1,14 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
-});
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import {counts,runs,status,search} from '../web/model.mjs'
+const {dates,rows}=JSON.parse(fs.readFileSync('web/data/groups.json'))
+test('A missing period breaks a listing run and absence is reversible',()=>{
+ assert.deepEqual(runs([0],['20200101','20200301']),[[0,0],[1,1]])
+ assert.deepEqual(counts([['new.group',[0,1,2]]],4),[1,0,1,1])
+ assert.equal(status([0,1,2],0,2),'both')
+})
+test('Quake query excludes Earthquakes and Quaker discussions',()=>{
+ const names=search(rows,'rec.games.computer.QUAKE.')
+ assert.deepEqual(['20021016','20041215','20110415','20110515','20261215'].map(d=>counts(names,dates.length)[dates.indexOf(d)]),[6,5,5,2,2])
+})
